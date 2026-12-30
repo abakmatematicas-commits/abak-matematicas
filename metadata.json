@@ -1,0 +1,6 @@
+{
+  "name": "A-BAK Matemáticas",
+  "description": "A-BAK Matemáticas: 20 años enseñando matemáticas con un método 100% práctico para Primaria, Secundaria, Preparatoria y exámenes. Agenda tu clase muestra gratis por WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

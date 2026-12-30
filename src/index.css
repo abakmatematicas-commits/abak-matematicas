@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Exact palette inspired by the official A-BAK Matemáticas logo on night black */
+  --color-abak-black: #03040A;
+  --color-abak-card: #070C1A;
+  --color-abak-card-alt: #091024;
+  --color-abak-cyan: #00D2FF;
+  --color-abak-blue: #0077FF;
+  --color-abak-orange: #FF6E00;
+  --color-abak-orange-bright: #FF8C1A;
+  --color-abak-violet: #7C3AED;
+  --color-abak-green: #22C55E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-abak-black);
+    color: #FFFFFF;
+    letter-spacing: 0.005em;
+  }
+
+  body {
+    background-color: #03040A;
+    color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-abak-cyan);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth GPU-composited scroll reveal utility */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes floatMathSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--math-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(calc(var(--math-rot, 0deg) + 4deg));
+  }
+}
+
+.math-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 210, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 210, 255, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.math-grid-pattern-fine {
+  background-image:
+    linear-gradient(to right, rgba(255, 110, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 110, 0, 0.035) 1px, transparent 1px);
+  background-size: 200px 200px;
+}
+
+.math-symbol-float {
+  animation: floatMathSlow var(--math-dur, 14s) ease-in-out infinite;
+  animation-delay: var(--math-delay, 0s);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .math-symbol-float {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
